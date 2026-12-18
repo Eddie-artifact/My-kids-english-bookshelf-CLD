@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Story</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#17432c">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style id="cast"></style>
+</head>
+<body data-page="reader" class="cn">
+<header class="top"><div class="wrap">
+  <a href="index.html">← Shelf <span class="cn">回書櫃</span></a>
+  <button class="cnbtn" id="cnBtn" aria-pressed="true"><i></i>中文</button>
+</div></header>
+
+<div class="band"><div class="wrap">
+  <h1 id="title"></h1>
+  <p class="zh cn" id="titleZh"></p>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Level">
+      <button id="lv0" aria-pressed="true">Easy <span class="cn">入門</span></button>
+      <button id="lv1" aria-pressed="false">Challenge <span class="cn">進階</span></button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="tg" id="slowBtn" aria-pressed="true">Slow <span class="cn">慢速</span></button>
+      <button class="tg" id="allBtn" aria-pressed="false">▶ Read the whole book <span class="cn">整本唸給我聽</span></button>
+      <button class="tg" id="vidBtn" hidden>Watch the video <span class="cn">看影片</span></button>
+    </div>
+  </div>
+  <div class="pages" id="pages" tabindex="0" aria-label="Book pages"></div>
+  <div class="nav">
+    <button id="prev">← Back</button>
+    <div class="dots" id="dots"></div>
+    <button id="next">Next →</button>
+  </div>
+  <div class="who" id="who"></div>
+  <p class="note">Tap any word to see its word card. <span class="cn">點任何英文字，會出現字卡並唸出來。</span></p>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Word cards <span class="cn">單字卡</span></h2>
+  <p class="sub">Tap a card to hear the word. <span class="cn">點卡片聽發音，建議每天複習 4 個。</span></p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="quizsec"><div class="wrap">
+  <h2>Quiz <span class="cn">讀完考考你</span></h2>
+  <p class="sub">Pick an answer. You can try again. <span class="cn">選錯沒關係，可以再選一次。</span></p>
+  <div id="qs"></div>
+  <p class="score" id="score"></p>
+</div></section>
+
+<section><div class="wrap">
+  <details class="parent">
+    <summary>For parents：五天陪讀計畫（每天 10–15 分鐘）</summary>
+    <div id="plan"></div>
+  </details>
+</div></section>
+
+<dialog id="wordDlg" aria-label="Word card">
+  <div class="wc">
+    <div class="row"><span class="word" id="wcWord"></span><button class="say" id="wcSay" aria-label="Say it">▶ Say</button></div>
+    <span class="ipa" id="wcIpa"></span>
+    <p class="def" id="wcEn"></p>
+    <p class="zhm cn" id="wcZh"></p>
+    <button class="close" id="wcClose">Close <span class="cn">關閉</span></button>
+  </div>
+</dialog>
+
+<dialog class="vid" id="vidDlg">
+  <div class="vbar"><span id="vidTitle"></span><button id="vidClose">Close <span class="cn">關閉</span></button></div>
+  <video id="vid" controls playsinline preload="metadata"></video>
+  <p class="miss" id="miss" hidden>The video is not here yet. <span class="cn">影片還沒放上來：請把 MP4 放進 videos 資料夾。</span></p>
+</dialog>
+
+<script src="art.js"></script>
+<script src="books/catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
