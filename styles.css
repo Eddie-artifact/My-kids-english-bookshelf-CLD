@@ -69,7 +69,7 @@ main{padding:24px 16px 40px}
 .nav button:disabled{opacity:.35}
 .dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .dot{width:10px;height:10px;border-radius:50%;background:#4f7d60}.dot.on{background:var(--tiger)}
-.who{color-scheme:dark;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#cfe0d3;justify-content:center;margin-top:10px}
+.who{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#cfe0d3;justify-content:center;margin-top:10px}
 .note{color:#9fbfaa;font-size:13px;text-align:center;margin:6px 0 0}
 
 section{padding:28px 16px}
