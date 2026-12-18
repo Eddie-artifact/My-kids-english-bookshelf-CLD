@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AICD_狐狸與老虎 英文伴讀繪本</title>
+<meta name="claude:search" content="An interactive English picture book for young children, retelling the old fable of the fox who walks in front of a tiger so the animals run away. Swipe through illustrated pages, switch between easy and challenge sentences, show Chinese, and have each page read aloud with word highlighting. Includes picture-free word cards, a short quiz and a five-day reading plan for parents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ea,#10241a);--ink:light-dark(#1b2a21,#f1ecdf);--soft:light-dark(#5b6a60,#b8c4bb);--card:light-dark(#ffffff,#183528);--line:light-dark(#e6dcc4,#2c4a3a);--forest:#17432c;--tiger:#f28c1b;--fox:#d9531e;--hl:light-dark(#ffe08a,#8a5a00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.en,.w,h1,.word{font-family:Andika,"Noto Sans TC",sans-serif}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;padding:6px 14px}
+button:focus-visible{outline:3px solid var(--tiger);outline-offset:2px}
+section{padding:28px 16px}.wrap{max-width:1100px;margin:0 auto}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}.sub{color:var(--soft);margin:0 0 18px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--forest);color:#fbf6ea;padding:22px 16px 18px}
+header h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0}
+header p{margin:6px 0 0;color:#cfe0d3;font-size:15px}
+</style>
+<header><div class="wrap">
+<a href="../index.html" style="color:#cfe0d3;font-size:15px;text-decoration:none;display:inline-block;margin-bottom:8px">← 回書櫃</a>
+<h1>The Fox and the Big Tiger</h1>
+<p>狐狸與大老虎・英文伴讀繪本（依「狐假虎威」故事原創改寫）</p>
+</div></header>
+
+<style>
+#book{background:var(--forest);padding:0 16px 22px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:flex;background:#0e2e1d;border-radius:14px;padding:4px;gap:4px}
+.seg button{background:transparent;color:#cfe0d3}
+.seg button[aria-pressed=true]{background:var(--tiger);color:#1b1206;font-weight:700}
+.tg{background:#0e2e1d;color:#cfe0d3}.tg[aria-pressed=true]{background:#fbf6ea;color:var(--forest);font-weight:700}
+.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:16px;border-radius:20px;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.art svg{display:block;width:100%;height:100%}
+.txt{padding:22px 22px 18px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.num{font-size:13px;color:var(--soft)}
+.en{font-size:clamp(24px,3.4vw,34px);line-height:1.4;margin:0}
+.w{border-radius:6px;padding:0 2px;cursor:pointer}
+.w:hover{background:color-mix(in srgb,var(--tiger) 25%,transparent)}
+.w.on{background:var(--hl)}
+.zh{margin:0;color:var(--soft);font-size:17px;display:none}
+.sg.t{color:#c96a00;font-weight:700}.sg.f{color:var(--fox);font-weight:700}
+.who{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#cfe0d3;justify-content:center;margin-top:8px}.who b{font-weight:700}
+.showzh .zh{display:block}
+.rd{align-self:flex-start;background:var(--fox);color:#fff;font-weight:700}
+@media(max-width:760px){.pg{grid-template-columns:minmax(0,1fr)}.txt{padding:16px}}
+.nav{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px;color:#cfe0d3}
+.nav button{background:#fbf6ea;color:var(--forest);font-weight:700;min-width:96px}
+.nav button:disabled{opacity:.35}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:10px;height:10px;border-radius:50%;background:#4f7d60}.dot.on{background:var(--tiger)}
+.note{color:#9fbfaa;font-size:13px;text-align:center;margin:10px 0 0}
+</style>
+<div id="book"><div class="wrap">
+<div class="bar">
+  <div class="seg" role="group" aria-label="難度">
+    <button id="lv0" aria-pressed="true">Easy 入門</button>
+    <button id="lv1" aria-pressed="false">Challenge 進階</button>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="tg" id="zhBtn" aria-pressed="false">顯示中文</button>
+    <button class="tg" id="slowBtn" aria-pressed="true">慢速朗讀</button>
+    <button class="tg" id="allBtn" aria-pressed="false">▶ 整本唸給我聽</button>
+  </div>
+</div>
+<div class="pages" id="pages" tabindex="0" aria-label="繪本頁面"></div>
+<div class="nav">
+  <button id="prev">← Back</button>
+  <div class="dots" id="dots"></div>
+  <button id="next">Next →</button>
+</div>
+<div class="who"><span>黑字＝旁白</span><span><b style="color:#f6a54a">橘字＝老虎</b></span><span><b style="color:#ff8a5c">紅字＝狐狸</b></span></div>
+<p class="note">點任一個英文單字可單獨聽發音・文字與插圖皆為原創改寫，非原書內容</p>
+</div></div>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.card:hover{border-color:var(--tiger)}
+.word{font-size:26px;font-weight:700;color:var(--fox)}
+.card .m{font-size:15px}.card .ex{font-size:14px;color:var(--soft);font-family:Andika,sans-serif}
+</style>
+<section><div class="wrap">
+<h2>單字卡：12 個關鍵字</h2>
+<p class="sub">點卡片聽單字和例句。建議每天複習 4 個，三天輪完。</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+#quiz .q{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+#quiz .q p{margin:0 0 10px;font-family:Andika,"Noto Sans TC",sans-serif;font-size:20px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{background:var(--bg);color:var(--ink);border-color:var(--line);font-family:Andika,sans-serif;font-size:18px}
+.opts button.ok{background:#2f8a4f;color:#fff;border-color:#2f8a4f}
+.opts button.no{background:var(--fox);color:#fff;border-color:var(--fox)}
+.score{font-size:18px;font-weight:700}
+</style>
+<section style="background:color-mix(in srgb,var(--tiger) 10%,var(--bg))"><div class="wrap" id="quiz">
+<h2>讀完考考你</h2>
+<p class="sub">選錯沒關係，可以再選一次。</p>
+<div id="qs"></div>
+<p class="score" id="score"></p>
+</div></section>
+
+<style>
+.plan{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:14px;padding:14px;border-left:6px solid var(--tiger)}
+.step b{font-size:18px;color:var(--forest)}:root[data-theme=dark] .step b{color:var(--tiger)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .step b{color:var(--tiger)}}
+.step p{margin:0;font-size:16px}
+.tip{margin-top:16px;font-size:15px;color:var(--soft)}
+</style>
+<section><div class="wrap">
+<h2>給家長：五天陪讀計畫（每天 10–15 分鐘）</h2>
+<p class="sub">同一本書重複讀，孩子才會從「聽懂」進步到「自己讀」。</p>
+<div class="plan" id="plan"></div>
+<p class="tip">原書（The Tiger and the Fox）句子較長，有 terrified、convinced、apologized 等字，適合在本書 Challenge 模式讀熟之後再挑戰，當作第 6–7 天的進階閱讀。</p>
+</div></section>
+
+<script>
+{
+/* ---------- drawing ---------- */
+const T='#f28c1b',K='#1d1d1d',F='#d9531e',W='#fff6e8';
+const tiger=(x,y,s=1,f=1,scared=0)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})">
+<path d="M-52 -5 q-34 -6 -40 -40" stroke="${T}" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M-86 -38 l8 -6" stroke="${K}" stroke-width="9" stroke-linecap="round"/>
+${[-36,-16,16,36].map(l=>`<rect x="${l-7}" y="8" width="14" height="38" rx="6" fill="${T}"/>`).join('')}
+<ellipse cx="0" cy="0" rx="56" ry="30" fill="${T}"/>
+<ellipse cx="6" cy="14" rx="36" ry="12" fill="${W}"/>
+<path d="M-34 -27 l7 20 M-14 -30 l5 22 M6 -30 l3 20 M-46 -16 l9 14 M26 -26 l2 16" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+<circle cx="40" cy="-48" r="10" fill="${T}"/><circle cx="74" cy="-48" r="10" fill="${T}"/>
+<circle cx="40" cy="-48" r="4" fill="${K}"/><circle cx="74" cy="-48" r="4" fill="${K}"/>
+<circle cx="57" cy="-24" r="30" fill="${T}"/>
+<path d="M46 -50 l3 9 M57 -53 v10 M68 -50 l-3 9" stroke="${K}" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="63" cy="-12" rx="17" ry="12" fill="${W}"/>
+${scared?`<circle cx="49" cy="-28" r="6" fill="#fff"/><circle cx="68" cy="-28" r="6" fill="#fff"/><circle cx="49" cy="-28" r="3" fill="${K}"/><circle cx="68" cy="-28" r="3" fill="${K}"/><path d="M88 -40 q6 10 0 14 q-6 -4 0 -14z" fill="#7cc7ff"/>`:`<circle cx="49" cy="-28" r="4" fill="${K}"/><circle cx="68" cy="-28" r="4" fill="${K}"/>`}
+<path d="M58 -17 l7 0 l-3.5 5z" fill="${K}"/>
+<path d="M54 -6 q8 6 16 0" stroke="${K}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</g>`;
+const fox=(x,y,s=1,f=1,happy=0)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})">
+<g transform="rotate(-28 -30 -4)"><ellipse cx="-48" cy="-4" rx="28" ry="12" fill="${F}"/><ellipse cx="-70" cy="-4" rx="9" ry="8" fill="#fff"/></g>
+${[-16,14].map(l=>`<rect x="${l-4}" y="6" width="8" height="30" rx="4" fill="#7a2e10"/>`).join('')}
+<ellipse cx="0" cy="0" rx="30" ry="17" fill="${F}"/>
+<ellipse cx="16" cy="6" rx="14" ry="9" fill="#fff"/>
+<path d="M18 -40 l6 -22 l10 18z M38 -40 l12 -20 l2 22z" fill="${F}"/>
+<path d="M22 -44 l3 -11 l5 9z M41 -43 l7 -10 l1 11z" fill="#4a1c0a"/>
+<circle cx="32" cy="-24" r="17" fill="${F}"/>
+<path d="M36 -30 L66 -18 L36 -10z" fill="${F}"/>
+<path d="M30 -16 L64 -17 L38 -8z" fill="#fff"/>
+<circle cx="66" cy="-18" r="3.5" fill="${K}"/>
+${happy?`<path d="M30 -28 q4 -5 8 0" stroke="${K}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:`<circle cx="35" cy="-27" r="3" fill="${K}"/>`}
+</g>`;
+const rabbit=(x,y,f=1)=>`<g transform="translate(${x} ${y}) scale(${f} 1)"><ellipse cx="0" cy="0" rx="18" ry="13" fill="#e9e4da"/><circle cx="16" cy="-12" r="10" fill="#e9e4da"/><ellipse cx="13" cy="-34" rx="4" ry="14" fill="#e9e4da"/><ellipse cx="21" cy="-33" rx="4" ry="13" fill="#e9e4da"/><circle cx="20" cy="-14" r="2" fill="${K}"/><circle cx="-18" cy="-2" r="5" fill="#fff"/></g>`;
+const deer=(x,y,f=1)=>`<g transform="translate(${x} ${y}) scale(${f} 1)">${[-16,14].map(l=>`<rect x="${l-3}" y="6" width="6" height="30" fill="#8a5a2b"/>`).join('')}<ellipse cx="0" cy="0" rx="26" ry="13" fill="#b07a40"/><path d="M18 -4 l10 -24" stroke="#b07a40" stroke-width="10" stroke-linecap="round"/><ellipse cx="34" cy="-30" rx="12" ry="8" fill="#b07a40"/><path d="M28 -36 l-4 -16 m4 8 l-8 -4 M34 -37 l4 -15 m-2 7 l7 -4" stroke="#5a3a18" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="-32" r="2" fill="${K}"/></g>`;
+const monkey=(x,y,f=1)=>`<g transform="translate(${x} ${y}) scale(${f} 1)"><path d="M-14 6 q-24 4 -18 -20 q4 -10 10 -4" stroke="#6b4423" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="15" ry="18" fill="#6b4423"/><circle cx="2" cy="-26" r="13" fill="#6b4423"/><ellipse cx="5" cy="-23" rx="9" ry="7" fill="#e2c29a"/><circle cx="1" cy="-26" r="2" fill="${K}"/><circle cx="9" cy="-26" r="2" fill="${K}"/><path d="M12 -6 l16 -18" stroke="#6b4423" stroke-width="6" stroke-linecap="round"/></g>`;
+const tree=(x,h=1)=>`<g transform="translate(${x} 200)"><rect x="-9" y="${-70*h}" width="18" height="${70*h}" fill="#6e4a2b"/><circle cx="0" cy="${-90*h}" r="${34*h}" fill="#2f7a4a"/><circle cx="-22" cy="${-70*h}" r="${22*h}" fill="#276a3f"/><circle cx="22" cy="${-72*h}" r="${24*h}" fill="#3a8a55"/></g>`;
+const bubble=(x,y,t)=>{const w=t.length*10+28;return `<g transform="translate(${x} ${y})"><path d="M0 0 h${w} a12 12 0 0 1 12 12 v14 a12 12 0 0 1 -12 12 h-${w-26} l-12 12 l2 -12 h-4 a12 12 0 0 1 -12 -12 v-14 a12 12 0 0 1 12 -12z" fill="#fff" stroke="${K}" stroke-width="2"/><text x="${w/2}" y="25" text-anchor="middle" font-family="Andika,sans-serif" font-size="18" font-weight="700" fill="${K}">${t}</text></g>`};
+const speed=(x,y,f=1)=>`<path d="M${x} ${y} h${24*f} M${x+6*f} ${y+12} h${30*f} M${x} ${y+24} h${22*f}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+const scene=(...g)=>`<svg viewBox="0 0 400 260" role="img" aria-hidden="true"><rect width="400" height="260" fill="#f6e3a8"/><circle cx="345" cy="45" r="24" fill="#ffd25a"/><path d="M0 150 q100 -30 200 0 t200 0 v110 h-400z" fill="#9fcf8a"/><rect y="200" width="400" height="60" fill="#5d9d58"/>${g.join('')}</svg>`;
+
+/* ---------- story ---------- */
+/* n=旁白 t=老虎 f=狐狸 */
+const P=[
+{s:scene(tree(50),tree(330,.8),tiger(200,150,1.1)),
+ e:[["n","Once upon a time, a big tiger lived in the forest."],["n","Grumble, grumble! He was so hungry."]],
+ c:[["n","Once upon a time, deep in a green forest, there lived a big, big tiger."],["n","One morning, his tummy went grumble, grumble. He was very, very hungry!"]],
+ z:"很久很久以前，森林裡住著一隻大老虎。咕嚕咕嚕！他的肚子好餓喔。"},
+{s:scene(tree(330,1.1),tiger(110,162,.9),fox(310,170,.8,-1),bubble(70,20,"Yum! Lunch!")),
+ e:[["n","Then he saw a little fox."],["t","Yum! Lunch!"],["n","said the tiger."]],
+ c:[["n","Then, under a tall tree, he spotted a little fox."],["t","Yum, yum! You will be my lunch!"],["n","roared the tiger."]],
+ z:"這時候，他看到一隻小狐狸。「好耶！午餐來了！」老虎說。"},
+{s:scene(tree(60,.9),fox(210,175,1.6),bubble(220,20,"I have a plan!")),
+ e:[["n","Oh no! The fox was scared."],["n","But the fox was smart."]],
+ c:[["n","Oh no! The little fox shook from his nose to his tail."],["n","But then he had an idea. A very clever idea."]],
+ z:"糟糕！狐狸好害怕。可是，狐狸很聰明喔。"},
+{s:scene(tiger(110,162,.9),fox(300,170,.85,-1),bubble(190,30,"I am the king!")),
+ e:[["f","Stop!"],["n","said the fox."],["f","I am the king of the forest!"]],
+ c:[["f","Stop right there!"],["n","said the fox."],["f","You can't eat me. I am the king of the forest!"]],
+ z:"「停！」狐狸說，「我是森林之王！」"},
+{s:scene(tiger(130,162,1),fox(310,172,.75,-1),bubble(40,25,"Ha ha! You?")),
+ e:[["n","The tiger laughed."],["t","Ha ha ha! You? No way!"]],
+ c:[["n","The tiger laughed and laughed."],["t","Ha ha ha! You are so small. How can you be the king?"]],
+ z:"老虎哈哈大笑。「哈哈哈！你？才不可能！」"},
+{s:scene(tree(360,.9),tiger(110,162,.9),fox(270,170,.85,-1,1),bubble(200,25,"Walk with me.")),
+ e:[["f","Walk with me,"],["n","said the fox."],["f","You will see."]],
+ c:[["f","Walk behind me,"],["n","said the fox."],["f","You will see. Every animal is afraid of me!"]],
+ z:"「跟我走，」狐狸說，「你就知道了。」"},
+{s:scene(tree(40,.8),tree(370,.9),tiger(150,162,.9),fox(290,172,.8,1,1)),
+ e:[["n","So off they went. Step, step, step."],["n","The fox in front. The tiger behind."]],
+ c:[["n","So off they went. Step, step, step."],["n","The fox walked in front with his nose up high. The tiger followed right behind."]],
+ z:"於是他們出發了。走呀走呀走。狐狸在前面，老虎在後面。"},
+{s:scene(tiger(90,170,.7),fox(185,178,.65,1,1),rabbit(270,190,-1),deer(330,170,-1),monkey(370,120,-1),speed(285,180),speed(355,160),bubble(250,20,"Run!")),
+ e:[["n","The rabbit saw them. Run!"],["n","The deer saw them. Run!"],["n","The monkey saw them. Run, run, run!"]],
+ c:[["n","A rabbit saw them, and hop, hop, away it went!"],["n","A deer saw them, and away it ran!"],["n","Even the monkey jumped up into the trees!"]],
+ z:"兔子看到了，快跑！鹿看到了，快跑！猴子看到了，跑跑跑！"},
+{s:scene(tiger(110,162,.9,1,1),fox(290,170,.85,-1,1),bubble(240,25,"See?")),
+ e:[["f","See?"],["n","said the fox."],["f","They are all afraid of me!"]],
+ c:[["f","See?"],["n","said the fox with a big smile."],["f","Everyone is afraid of me!"]],
+ z:"「看吧？」狐狸說，「大家都怕我！」"},
+{s:scene(tree(360,1),tiger(170,160,1,-1,1),speed(250,120,1),fox(330,175,.6,-1,1)),
+ e:[["n","The tiger was scared."],["t","Oh my! Oh my!"],["n","And away he ran!"]],
+ c:[["n","The tiger did not know they were afraid of him."],["t","Oh my, oh my!"],["n","he cried, and he ran away as fast as he could."]],
+ z:"老虎嚇壞了。「天哪！天哪！」然後他就一溜煙跑掉了！"},
+{s:scene(tree(70,1),fox(220,172,1.3,1,1),bubble(200,20,"Small and smart!")),
+ e:[["n","The fox sat down and smiled."],["f","Small, but smart!"],["n","The end."]],
+ c:[["n","The fox sat down under a tree and smiled."],["f","I may be small, but I am smart!"],["n","The end."]],
+ z:"狐狸坐下來，笑咪咪的。「我雖然小，可是我很聰明！」故事說完了。"}
+];
+
+/* ---------- state ---------- */
+let st={lv:0,zh:false,slow:true,cur:0};
+const $=i=>document.getElementById(i);
+const pages=$('pages'),dots=$('dots');
+pages.innerHTML=P.map((p,i)=>`<article class="pg" id="pg${i}" aria-label="第 ${i+1} 頁"><div class="art">${p.s}</div><div class="txt"><span class="num">${i+1} / ${P.length}</span><p class="en" id="en${i}"></p><p class="zh">${p.z}</p><button class="rd" data-i="${i}">🔊 唸這一頁</button></div></article>`).join('');
+dots.innerHTML=P.map((_,i)=>`<span class="dot" data-i="${i}"></span>`).join('');
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function txt(i){return st.lv?P[i].c:P[i].e}
+function renderText(){
+  P.forEach((_,i)=>{
+    let pos=0;$('en'+i).innerHTML=txt(i).map(([sp,t],g)=>{const q=sp!=='n';
+      const ws=t.split(' ').map((w,k,arr)=>{const shown=(q&&k===0?'\u201C':'')+w+(q&&k===arr.length-1?'\u201D':'');const h=`<span class="w" data-g="${g}" data-s="${pos}" data-w="${esc(w.replace(/[^A-Za-z']/g,''))}">${esc(shown)}</span>`;pos+=w.length+1;return h}).join(' ');
+      return `<span class="sg ${sp}">${ws}</span>`}).join(' ');
+  });
+  $('lv0').setAttribute('aria-pressed',!st.lv);$('lv1').setAttribute('aria-pressed',!!st.lv);
+  $('zhBtn').setAttribute('aria-pressed',st.zh);$('slowBtn').setAttribute('aria-pressed',st.slow);
+  document.getElementById('book').classList.toggle('showzh',st.zh);
+}
+
+/* ---------- speech ---------- */
+let auto=false,voice=null;
+const synth=window.speechSynthesis;
+function pickVoice(){try{const v=synth.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google|Female|Aria|Jenny/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+function clearHL(){document.querySelectorAll('.w.on').forEach(e=>e.classList.remove('on'))}
+function say(text,i,done){
+  if(!synth){alertNo();return}
+  try{
+    synth.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US';u.rate=st.slow?.75:.95;if(voice)u.voice=voice;
+    if(i!=null){
+      const ws=[...$('en'+i).querySelectorAll('.w')];
+      u.onboundary=e=>{if(e.name&&e.name!=='word')return;clearHL();let hit=null;ws.forEach(w=>{if(+w.dataset.s<=e.charIndex)hit=w});hit&&hit.classList.add('on')};
+    }
+    u.onend=()=>{clearHL();done&&done()};
+    synth.speak(u);
+  }catch(e){alertNo()}
+}
+function pageText(i){return txt(i).map(x=>x[1]).join(' ')}
+function alertNo(){const n=document.querySelector('.note');n.textContent='這個瀏覽器不支援朗讀，請改用 Chrome、Edge 或 Safari。'}
+function readPage(i){say(pageText(i),i,()=>{if(auto&&i<P.length-1){go(i+1);setTimeout(()=>auto&&readPage(i+1),900)}else{auto=false;$('allBtn').setAttribute('aria-pressed',false);$('allBtn').textContent='▶ 整本唸給我聽'}})}
+
+/* ---------- nav ---------- */
+function go(i){i=Math.max(0,Math.min(P.length-1,i));$('pg'+i).scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})}
+function mark(i){st.cur=i;dots.querySelectorAll('.dot').forEach((d,k)=>d.classList.toggle('on',k===i));$('prev').disabled=i===0;$('next').disabled=i===P.length-1;snap()}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(+e.target.id.slice(2))}),{root:pages,threshold:.6});
+P.forEach((_,i)=>io.observe($('pg'+i)));
+$('prev').onclick=()=>go(st.cur-1);$('next').onclick=()=>go(st.cur+1);
+pages.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(st.cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(st.cur-1)}});
+dots.onclick=e=>{const d=e.target.closest('.dot');d&&go(+d.dataset.i)};
+pages.addEventListener('click',e=>{
+  const w=e.target.closest('.w');if(w&&w.dataset.w){auto=false;say(w.dataset.w,null);w.classList.add('on');setTimeout(()=>w.classList.remove('on'),700);return}
+  const b=e.target.closest('.rd');if(b){auto=false;readPage(+b.dataset.i)}
+});
+$('lv0').onclick=()=>{st.lv=0;renderText();snap()};$('lv1').onclick=()=>{st.lv=1;renderText();snap()};
+$('zhBtn').onclick=()=>{st.zh=!st.zh;renderText();snap()};
+$('slowBtn').onclick=()=>{st.slow=!st.slow;renderText();snap()};
+$('allBtn').onclick=()=>{
+  if(auto){auto=false;synth&&synth.cancel();$('allBtn').setAttribute('aria-pressed',false);$('allBtn').textContent='▶ 整本唸給我聽';return}
+  auto=true;$('allBtn').setAttribute('aria-pressed',true);$('allBtn').textContent='■ 停止';readPage(st.cur);
+};
+
+/* ---------- word cards ---------- */
+const V=[["tiger","老虎","The tiger is big."],["fox","狐狸","The fox is small."],["hungry","肚子餓的","I am hungry."],["forest","森林","They live in the forest."],["king","國王","I am the king!"],["smart","聰明的","The fox is smart."],["scared","害怕的","The tiger is scared."],["afraid","害怕","They are afraid of me."],["laugh","笑","The tiger laughs."],["run","跑","The rabbit runs."],["behind","在後面","The tiger walks behind."],["lunch","午餐","You are my lunch!"]];
+$('cards').innerHTML=V.map((v,i)=>`<button class="card" data-i="${i}"><span class="word">${v[0]}</span><span class="m">${v[1]}</span><span class="ex">${v[2]}</span></button>`).join('');
+$('cards').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const v=V[+c.dataset.i];auto=false;say(v[0],null,()=>setTimeout(()=>say(v[2],null),300))};
+
+/* ---------- quiz ---------- */
+const Q=[["Who is hungry?",["the fox","the tiger","the rabbit"],1],["Who is the real king? (誰真的厲害？)",["the fox","the tiger","the monkey"],1],["Who walks in front?",["the tiger","the deer","the fox"],2],["Why do the animals run?",["They see the tiger.","They see the fox.","It is raining."],0],["The fox is small and ___.",["slow","smart","hungry"],1]];
+let right=new Set();
+$('qs').innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button data-q="${i}" data-k="${k}">${o}</button>`).join('')}</div></div>`).join('');
+$('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=+b.dataset.q,k=+b.dataset.k;
+  if(k===Q[q][2]){b.classList.add('ok');right.add(q);say('Great job!',null)}else{b.classList.add('no');say('Try again!',null)}
+  $('score').textContent=right.size===Q.length?'全部答對！太棒了 🎉':`答對 ${right.size} / ${Q.length} 題`;};
+
+/* ---------- plan ---------- */
+const D=[["Day 1","大人唸、孩子聽。開「顯示中文」，邊唸邊指字，先確定孩子懂故事。"],["Day 2","按「整本唸給我聽」，孩子跟著唸對話句（Yum! Lunch! / Stop! / See?）。關掉中文。"],["Day 3","孩子自己唸 Easy 版，卡住就點單字聽發音。複習單字卡前 6 個。"],["Day 4","角色扮演：大人唸旁白（黑字）、孩子唸狐狸（紅字），老虎（橘字）換人輪流演，聲音越誇張越好。複習單字卡後 6 個。"],["Day 5","做小測驗，然後切到 Challenge 版，由大人唸、孩子找出認得的字。"]];
+$('plan').innerHTML=D.map(d=>`<div class="step"><b>${d[0]}</b><p>${d[1]}</p></div>`).join('');
+
+/* ---------- hot reload state ---------- */
+function snap(){try{window.claude?.hot?.snapshot(()=>({lv:st.lv,zh:st.zh,slow:st.slow,cur:st.cur}))}catch(e){}}
+function start(d){d=d||{};st.lv=d.lv|0;st.zh=!!d.zh;st.slow=d.slow!==false;renderText();mark(d.cur|0);if(d.cur)setTimeout(()=>$('pg'+d.cur).scrollIntoView({block:'nearest',inline:'start'}),50)}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
